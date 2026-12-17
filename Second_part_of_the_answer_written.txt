@@ -1,0 +1,11 @@
+First I opened the https://app.canary.talkspace.com/signup/autoswitchpt to learn the page, it's elements, elements usages, possible inputs combinations of inputs usages, tools in order to understand what prompt and it's exact content I need to provide Claude Code in order Claude to follow to build the solution. This is required so i will be able to check the Claude's work suggestions, and to make changes in case Claude make suggest wrong suggestion and I need to fix the suggested flow/code.
+
+1. I let Claude to open https://app.canary.talkspace.com/signup/autoswitchpt, to learn the page, the elements, element usages and linitations (positive and negative cases), learn the possible flows, learn how email verification process works. Then I asked Claude to make the Work Plan (Learn => Implement => Test) and provide the plan to me for review so I can make changes or corrections to the suggested steps, instructions
+After first stage, Claude gave me the detailed work Plan. After I corrected the suggested plan I let the Claude to work according the plan.
+
+
+2. One place I had to correct the Claude is to use Mail.MT  isposable-inbox API and not to use suggested Mailosaur as it is required a subscription and I wanted to use mail.tm as it free and perfect for this type of task.
+
+3. I wanted to understand first how correctly to work with the page, how to operate the elements in order to be able to correct the AI in בase it's make an incorrect decision.  
+The suggestion I overrode is:
+a. to use first Mail.tm instead of suggested Mailosaur. I case usage with mail.tm is impossible only then go with other choses from the suggested list one by one until you fulfill the task

@@ -1,0 +1,71 @@
+You are a senior QA automation engineer, your goal is to do the following task: 
+Write 10 end-to-end tests in Playwright + TypeScript for the signup flow at https://app.canary.talkspace.com/signup/autoswitchpt.
+Scope is registration and email verification only. 
+Work in 3 phases and stop for my OK after phase 1.
+
+1. Discover (do not write code yet): 
+Use the Playwright MCP to walk the whole flow by hand. Note the fields, which are required, the validation rules and the exact error texts.
+Work out how email verification works and how tests can read the email, preferably through a disposable inbox API. If that needs a key or paid account, tell me what you need and stop. Don't invent credentials.
+Then give me a short summary and a list of 10 proposed tests.
+
+2. Implement:
+- covering: happy path, email verification (valid and invalid/expired code), resend email, empty required fields, invalid email formats, password rules, duplicate email
+- Adjust this to what the real flow supports.
+- Use Page Object Model: pages in `pages/`, helpers in `utils/`, constants in `consts.ts`. Reuse the files already in the repo.
+- Locators in this order: getByRole, getByLabel, getByTestId, then text. No `waitForTimeout`, no XPath and use web-first assertions.
+- Unique email per test, with tests independent and parallel-safe.
+- Base URL and secrets come from `.env`, with `.env.example` committed.
+- Test names read "should ... when ...", grouped in `test.describe`. Every test needs real outcome assertions.
+- If something I can't control blocks a test (CAPTCHA, rate limit, mail delivery), use `test.fixme` with a reason. Don't fake a pass.
+
+3. Verify: 
+run `npx playwright test` and show me the real output.
+Then repeat each test 3 times and fix any flakiness at the root cause. 
+If a test fails, find out why instead of weakening the assertion.
+Check for typos and type errors and fix as required
+At the end, report passed, failed and skipped counts, and what you assumed vs. what you verified.
+
+
+####################################################################################################################################################################################
+
+The output from this prompt:
+## Context
+- The project is already scaffolded in the current directory (package.json, playwright.config.ts, consts.ts, tests/). Read these first and extend them. Don't re-initialize anything.
+- This is a pre-production "canary" environment. Use only synthetic test data. Never use real personal data.
+
+## Phase 1: Discover (do NOT write tests yet)
+1. Open the signup URL with the Playwright MCP browser tools. Walk the whole flow by hand: every step, field, validation message, button and redirect.
+2. Write down, for each step: the fields, required vs optional, the validation rules you actually observe (email format, password rules, age/state/consent checkboxes, etc.), and the exact error text.
+3. Work out how email verification works (a link, an OTP code, or a page that says "check your inbox"). Decide how tests can read the email. Prefer a disposable-inbox API (Mailosaur, Mailinator or similar). If that needs an API key or paid account, tell me exactly what you need and stop. Don't invent credentials.
+4. Print a short summary of your findings and a proposed list of 10 test cases. Wait for my approval before Phase 2.
+
+## Phase 2: Implement
+Cover these areas across the 10 tests (adjust to what Phase 1 shows is real):
+- Happy path: complete registration with valid data.
+- Email verification: the verification email arrives, and the link or code works.
+- Email verification negative: invalid, expired or incorrect code or link.
+- Resend verification email (if the feature exists).
+- Required-field validation: submitting empty fields.
+- Email format validation (several invalid formats).
+- Password rules: too short, missing requirements, mismatch with confirmation (if applicable).
+- Duplicate email: registering an email that already exists.
+- Consent and terms checkbox required (if applicable).
+- UI and navigation: back navigation preserves state, links such as Terms and Privacy open correctly, or a field-level a11y check.
+
+Engineering requirements:
+- Use Page Object Model: put pages in `pages/`, test data and helpers in `utils/`, and shared constants in `consts.ts`.
+- Use resilient locators in this order: getByRole, getByLabel, getByTestId, then text. No brittle CSS or XPath and no `waitForTimeout`. Rely on Playwright auto-waiting and web-first assertions (`expect(locator).toBeVisible()`, `toHaveURL`, etc.).
+- Generate a unique email per test (timestamp or UUID). Tests must be independent, parallel-safe and order-independent.
+- Read secrets and base URL from environment variables (`.env`, with a `.env.example` committed). Never hard-code credentials.
+- Use clear test names in the form "should <expected behavior> when <condition>", grouped with `test.describe`.
+- Every test must have meaningful assertions on outcomes (URL, visible message, state). A test that only clicks through is not acceptable.
+- Don't test third-party behavior and don't create flaky timing-dependent logic. If a test is blocked by something outside my control (CAPTCHA, rate limiting, mail delivery), use `test.fixme` with a written reason. Don't fake a pass.
+
+## Phase 3: Verify (mandatory)
+1. Run `npx playwright test` for real. Show me the actual output.
+2. Run it 3 times (`--repeat-each=3`) to detect flakiness. Fix any flaky test at the root cause.
+3. If a test fails, diagnose why (the real UI vs. your assumption). Don't weaken the assertion just to turn it green.
+4. Run `npx tsc --noEmit`, and fix any type errors.
+5. Report honestly: how many tests pass, fail or are skipped, what you assumed vs. what you verified, and any limitations.
+
+
