@@ -4,7 +4,7 @@ First I opened the https://app.canary.talkspace.com/signup/autoswitchpt to learn
 After first stage, Claude gave me the detailed work Plan. After I corrected the suggested plan I let the Claude to work according the plan.
 
 
-2. One place I had to correct the Claude is to use Mail.MT  isposable-inbox API and not to use suggested Mailosaur as it is required a subscription and I wanted to use mail.tm as it free and perfect for this type of task.
+2. One place I had to correct the Claude is to use Mail.MT  disposable-inbox API and not to use suggested Mailosaur as it is required a subscription and I wanted to use mail.tm as it free and perfect for this type of task.
 
 3. I wanted to understand first how correctly to work with the page, how to operate the elements in order to be able to correct the AI in בase it's make an incorrect decision.  
 The suggestion I overrode is:
